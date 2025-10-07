@@ -24,7 +24,7 @@ services:
   db:
     image: mysql:8.4
     volumes:
-      - db-data:/var/lib/postgresql/data
+      - db-data:/var/lib/mysql
       - ./docker/dumps:/dumps
     working_dir: /dumps
     environment:

@@ -1,15 +1,12 @@
 <?php
 
-require '../vendor/autoload.php';
+// comment out the following two lines when deployed to production
+defined('YII_DEBUG') or define('YII_DEBUG', true);
+defined('YII_ENV') or define('YII_ENV', 'dev');
 
-use M1\Env\Parser;
+require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../vendor/yiisoft/yii2/Yii.php';
 
-const ENV_PATH = '../.env';
+$config = require __DIR__ . '/../config/web.php';
 
-$envArr = [];
-
-if (file_exists(ENV_PATH)) {
-    $envArr = Parser::parse(file_get_contents(ENV_PATH));
-}
-
-var_dump($envArr);
+(new yii\web\Application($config))->run();
